@@ -122,7 +122,7 @@ function Nav() {
       <a className="brand" href="#top" aria-label="Mehar home"><span className="brand-mark">M<span>.</span></span><span>MEHAR</span></a>
       <nav className={open ? "nav-links nav-open" : "nav-links"}>
         {links.map(([label, href]) => <a key={label} href={href} onClick={() => setOpen(false)}>{label}</a>)}
-        <a className="nav-cta" href={EMAIL}>LET'S TALK <ArrowUpRight size={14} /></a>
+        <a className="nav-cta" href="#contact">LET'S TALK <ArrowUpRight size={14} /></a>
       </nav>
       <button className="menu-toggle" onClick={() => setOpen(!open)} aria-label="Toggle navigation">{open ? <X /> : <Menu />}</button>
     </header>
@@ -170,7 +170,6 @@ function About() {
             <div><strong>2023–27</strong><span>THAPAR · ECED</span></div>
             <div><strong>300+</strong><span>DSA PROBLEMS SOLVED</span></div>
           </div>
-          <a className="text-link" href={LINKEDIN} target="_blank" rel="noreferrer">MORE ABOUT MY JOURNEY <ArrowUpRight size={15} /></a>
         </div>
       </div>
     </section>
