@@ -141,7 +141,7 @@ function Hero() {
         <p className="hero-copy">Electronics & Computer Engineering student exploring the intersection of <strong>data science, AI and intelligent systems.</strong> I turn complex problems into thoughtful, useful solutions.</p>
         <div className="hero-actions">
           <a className="button-primary" href="#work">EXPLORE MY WORK <ArrowUpRight size={16} /></a>
-          <a className="button-ghost" href={EMAIL}>GET IN TOUCH <ArrowUpRight size={16} /></a>
+          <a className="button-ghost" href="#contact">GET IN TOUCH <ArrowUpRight size={16} /></a>
         </div>
         <div className="hero-meta">
           <span><MapPin size={14} /> INDIA</span>
