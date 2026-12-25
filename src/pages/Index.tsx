@@ -8,7 +8,7 @@ import {
 
 const GITHUB = "https://github.com/meharr22";
 const LINKEDIN = "https://www.linkedin.com/in/mehar-arora-mmmm/";
-const EMAIL = "mailto:mmeharbe23@thapar.edu";
+const EMAIL = "mailto:mehararora47@gmail.com";
 const PHONE = "tel:+919306470727";
 
 const projects = [
@@ -122,7 +122,7 @@ function Nav() {
       <a className="brand" href="#top" aria-label="Mehar home"><span className="brand-mark">M<span>.</span></span><span>MEHAR</span></a>
       <nav className={open ? "nav-links nav-open" : "nav-links"}>
         {links.map(([label, href]) => <a key={label} href={href} onClick={() => setOpen(false)}>{label}</a>)}
-        <a className="nav-cta" href={PHONE}>CALL ME <Phone size={14} /></a>
+        <a className="nav-cta" href={EMAIL}>LET'S TALK <ArrowUpRight size={14} /></a>
       </nav>
       <button className="menu-toggle" onClick={() => setOpen(!open)} aria-label="Toggle navigation">{open ? <X /> : <Menu />}</button>
     </header>
@@ -141,7 +141,7 @@ function Hero() {
         <p className="hero-copy">Electronics & Computer Engineering student exploring the intersection of <strong>data science, AI and intelligent systems.</strong> I turn complex problems into thoughtful, useful solutions.</p>
         <div className="hero-actions">
           <a className="button-primary" href="#work">EXPLORE MY WORK <ArrowUpRight size={16} /></a>
-          <a className="button-ghost" href={PHONE}>CALL ME <Phone size={16} /></a>
+          <a className="button-ghost" href={EMAIL}>GET IN TOUCH <ArrowUpRight size={16} /></a>
         </div>
         <div className="hero-meta">
           <span><MapPin size={14} /> INDIA</span>
@@ -279,7 +279,7 @@ function Contact() {
           <a href={GITHUB} target="_blank" rel="noreferrer" aria-label="GitHub"><Github size={18} /></a>
           <a href={LINKEDIN} target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin size={18} /></a>
           <a href={EMAIL} aria-label="Email"><Mail size={18} /></a>
-          <a href={PHONE} aria-label="Call Me"><Phone size={18} /></a>
+          <a href={PHONE} aria-label="Call 9306470727" title="9306470727"><Phone size={18} /><span className="social-phone">9306470727</span></a>
         </div>
         <a href="#top">BACK TO TOP ↑</a>
       </div>
