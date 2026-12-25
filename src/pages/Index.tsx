@@ -1,17 +1,2 @@
-import HeroSection from "@/components/portfolio/HeroSection";
-import AboutSection from "@/components/portfolio/AboutSection";
-import EducationSection from "@/components/portfolio/EducationSection";
-import SkillsSection from "@/components/portfolio/SkillsSection";
-import ProjectsSection from "@/components/portfolio/ProjectsSection";
-
-export default function Index() {
-  return (
-    <div className="min-h-screen bg-transparent text-white">
-      <HeroSection />
-      <AboutSection />
-      <EducationSection />
-      <SkillsSection />
-      <ProjectsSection />
-    </div>
-  );
-}
+import ExperimentalPortfolio from "./ExperimentalPortfolio";
+export default function Index(){ return <ExperimentalPortfolio />; }
