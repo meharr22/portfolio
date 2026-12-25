@@ -1,9 +1,9 @@
 import { useState } from "react";
 import {
-  ArrowDownRight, ArrowRight, ArrowUpRight, Github, Linkedin, Mail, Phone,
-  Menu, X, Sparkles, Cpu, BrainCircuit, Database, Code2, FlaskConical,
-  GraduationCap, BriefcaseBusiness, Trophy, ExternalLink, Terminal,
-  Layers3, Microscope, ChevronRight, MapPin, Download
+  ArrowDownRight, ArrowUpRight, Github, Linkedin, Mail, Phone,
+  Menu, X, Sparkles, Cpu, BrainCircuit, Code2,
+  GraduationCap, BriefcaseBusiness, Trophy, ExternalLink,
+  Layers3, Microscope, MapPin
 } from "lucide-react";
 
 const GITHUB = "https://github.com/meharr22";
@@ -20,25 +20,25 @@ const projects = [
     stack: ["Python", "Scikit-learn", "Sensor Fusion", "Conformal Prediction"],
     accent: "mint",
     mark: "K⁺",
-    href: GITHUB
+    href: "https://github.com/meharr22/AI_Driven_Breath_Based_Ketosis_Estimation"
   },
   {
     number: "02",
-    category: "DEEP LEARNING · EEG",
-    title: "EEG-Based Mind Wandering Detection",
-    description: "A signal-processing and deep-learning pipeline for classifying focused attention and mind wandering from multichannel EEG signals using CNN–LSTM modelling.",
-    stack: ["Python", "TensorFlow", "EEG", "CNN–LSTM"],
-    accent: "violet",
-    mark: "EEG",
+    category: "SPORTS ANALYTICS · DATA SCIENCE",
+    title: "Sports Performance Analytics & Team Selection Dashboard",
+    description: "A data-driven sports analytics dashboard designed to evaluate player performance, compare key metrics and support evidence-based team selection.",
+    stack: ["Python", "Pandas", "Data Analytics", "Dashboard"],
+    accent: "blue",
+    mark: "SP",
     href: GITHUB
   },
   {
     number: "03",
-    category: "SPORTS ANALYTICS · DATA",
+    category: "SPORTS ANALYTICS · CRICKET",
     title: "PitchVision",
     description: "A cricket performance analytics platform focused on turning match and player data into useful performance insights and visual analysis.",
     stack: ["Python", "Pandas", "Analytics", "Visualization"],
-    accent: "blue",
+    accent: "violet",
     mark: "PV",
     href: "https://github.com/meharr22/PitchVision-Cricket-Performance-Analytics-Platform"
   },
@@ -56,20 +56,30 @@ const projects = [
     number: "05",
     category: "GENERATIVE AI · FULL STACK",
     title: "Adaptive AI Interview Coach",
-    description: "An interview preparation platform concept combining resume parsing, semantic retrieval, skill-gap analysis and AI-assisted answer evaluation.",
+    description: "An interview preparation platform combining resume parsing, semantic retrieval, skill-gap analysis and AI-assisted answer evaluation.",
     stack: ["Python", "FastAPI", "React", "RAG", "ChromaDB"],
     accent: "pink",
     mark: "AI",
-    href: GITHUB
+    href: "https://github.com/meharr22/adaptive-ai-interview-coach"
   },
   {
     number: "06",
-    category: "COMPUTER VISION",
-    title: "Gesture-Controlled Virtual Whiteboard",
-    description: "A touchless drawing interface using hand tracking and gesture recognition to translate real-time camera input into on-screen interaction.",
-    stack: ["Python", "OpenCV", "MediaPipe", "NumPy"],
+    category: "HEALTHCARE · COMPUTER VISION",
+    title: "AI-Based Intracranial Hemorrhage Detection",
+    description: "An EfficientNet-B0 deep-learning model for intracranial hemorrhage detection, using image preprocessing, weighted loss and data augmentation.",
+    stack: ["Python", "PyTorch", "EfficientNet-B0", "Computer Vision"],
     accent: "mint",
-    mark: "✳",
+    mark: "ICH",
+    href: GITHUB
+  },
+  {
+    number: "07",
+    category: "CLOUD · FULL STACK DEVELOPMENT",
+    title: "Secure Cloud-Based File Management System",
+    description: "A secure file-management platform with authentication, file upload and download, role-based access control, S3 versioning and lifecycle policies.",
+    stack: ["Python", "Flask", "AWS S3", "EC2", "IAM"],
+    accent: "blue",
+    mark: "AWS",
     href: GITHUB
   }
 ];
