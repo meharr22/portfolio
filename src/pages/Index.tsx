@@ -1,6 +1,6 @@
 import { useState } from "react";
 import {
-  ArrowDownRight, ArrowRight, ArrowUpRight, Github, Linkedin, Mail,
+  ArrowDownRight, ArrowRight, ArrowUpRight, Github, Linkedin, Mail, Phone,
   Menu, X, Sparkles, Cpu, BrainCircuit, Database, Code2, FlaskConical,
   GraduationCap, BriefcaseBusiness, Trophy, ExternalLink, Terminal,
   Layers3, Microscope, ChevronRight, MapPin, Download
@@ -8,7 +8,8 @@ import {
 
 const GITHUB = "https://github.com/meharr22";
 const LINKEDIN = "https://www.linkedin.com/in/mehar-arora-mmmm/";
-const EMAIL = "mailto:mehararora47@gmail.com";
+const EMAIL = "mailto:mmeharbe23@thapar.edu";
+const PHONE = "tel:+919306470727";
 
 const projects = [
   {
@@ -74,10 +75,10 @@ const projects = [
 ];
 
 const skillGroups = [
-  { icon: Code2, title: "Programming", items: ["Python", "C++", "C", "JavaScript", "SQL", "Verilog"] },
-  { icon: BrainCircuit, title: "AI & Machine Learning", items: ["TensorFlow", "Keras", "Scikit-learn", "NLP", "LLMs", "RAG", "Pandas", "NumPy"] },
-  { icon: Layers3, title: "Development", items: ["React", "FastAPI", "Flask", "HTML", "CSS", "REST APIs", "MySQL"] },
-  { icon: Cpu, title: "Engineering Tools", items: ["MATLAB", "Vivado", "LTSpice", "Multisim", "Git", "AWS S3", "Postman"] }
+  { icon: Code2, title: "Programming & CS", items: ["Python", "C++", "C", "SQL", "Data Structures & Algorithms", "OOPs", "Operating Systems", "Computer Networks", "DBMS", "Linux"] },
+  { icon: BrainCircuit, title: "AI & Machine Learning", items: ["Machine Learning", "Deep Learning", "Computer Vision", "NLP", "TensorFlow", "PyTorch", "Keras", "Scikit-learn", "Pandas", "NumPy"] },
+  { icon: Layers3, title: "Development & Cloud", items: ["FastAPI", "Flask", "Streamlit", "React", "HTML", "CSS", "REST APIs", "MySQL", "SQLite", "AWS S3", "EC2", "IAM", "Git", "GitHub"] },
+  { icon: Cpu, title: "Analytics & Engineering", items: ["Excel", "Power BI", "Tableau", "DAX", "Power Query", "EDA", "Statistical Analysis", "Hypothesis Testing", "MATLAB", "Vivado", "LTSpice", "Multisim"] }
 ];
 
 const experiences = [
@@ -118,10 +119,10 @@ function Nav() {
   const links = [["About", "#about"], ["Work", "#work"], ["Experience", "#experience"], ["Skills", "#skills"], ["Contact", "#contact"]];
   return (
     <header className="site-nav">
-      <a className="brand" href="#top" aria-label="Mehar Arora home"><span className="brand-mark">M<span>.</span></span><span>MEHAR ARORA</span></a>
+      <a className="brand" href="#top" aria-label="Mehar home"><span className="brand-mark">M<span>.</span></span><span>MEHAR</span></a>
       <nav className={open ? "nav-links nav-open" : "nav-links"}>
         {links.map(([label, href]) => <a key={label} href={href} onClick={() => setOpen(false)}>{label}</a>)}
-        <a className="nav-cta" href={EMAIL}>LET'S TALK <ArrowUpRight size={14} /></a>
+        <a className="nav-cta" href={PHONE}>CALL ME <Phone size={14} /></a>
       </nav>
       <button className="menu-toggle" onClick={() => setOpen(!open)} aria-label="Toggle navigation">{open ? <X /> : <Menu />}</button>
     </header>
@@ -135,12 +136,12 @@ function Hero() {
       <div className="hero-glow" />
       <div className="hero-content">
         <div className="availability"><span className="pulse-dot" /> ENGINEERING IDEAS INTO IMPACT</div>
-        <p className="hero-intro">HELLO, I'M MEHAR ARORA</p>
+        <p className="hero-intro">HELLO, I'M MEHAR</p>
         <h1>Curious mind.<br /><span>Builder's</span> mindset.</h1>
         <p className="hero-copy">Electronics & Computer Engineering student exploring the intersection of <strong>data science, AI and intelligent systems.</strong> I turn complex problems into thoughtful, useful solutions.</p>
         <div className="hero-actions">
           <a className="button-primary" href="#work">EXPLORE MY WORK <ArrowUpRight size={16} /></a>
-          <a className="button-ghost" href={EMAIL}>GET IN TOUCH <ArrowUpRight size={16} /></a>
+          <a className="button-ghost" href={PHONE}>CALL ME <Phone size={16} /></a>
         </div>
         <div className="hero-meta">
           <span><MapPin size={14} /> INDIA</span>
@@ -165,9 +166,9 @@ function About() {
           <p>I'm pursuing a B.E. in Electronics and Computer Engineering at Thapar Institute of Engineering & Technology. My interests span data science, machine learning, signal processing and the space where hardware meets software.</p>
           <p>From working with EEG signals to building analytics platforms and exploring breath-based health monitoring, I enjoy taking ideas from a question to a working prototype.</p>
           <div className="about-stats">
-            <div><strong>9.58</strong><span>CGPA</span></div>
+            <div><strong>9.56</strong><span>CGPA</span></div>
             <div><strong>2023–27</strong><span>THAPAR · ECED</span></div>
-            <div><strong>01</strong><span>BRANCH TOPPER · FIRST YEAR</span></div>
+            <div><strong>300+</strong><span>DSA PROBLEMS SOLVED</span></div>
           </div>
           <a className="text-link" href={LINKEDIN} target="_blank" rel="noreferrer">MORE ABOUT MY JOURNEY <ArrowUpRight size={15} /></a>
         </div>
@@ -251,11 +252,11 @@ function Education() {
       <div className="education-card">
         <div className="education-icon"><GraduationCap size={24} /></div>
         <div className="education-main"><span>2023 — 2027</span><h3>Thapar Institute of Engineering & Technology</h3><p>B.E. · Electronics and Computer Engineering</p></div>
-        <div className="education-grade"><strong>9.58</strong><span>CGPA</span></div>
+        <div className="education-grade"><strong>9.56</strong><span>CGPA</span></div>
       </div>
       <div className="achievement-strip">
-        <div><Trophy size={19} /><span>FIRST IN BRANCH · FIRST YEAR</span></div>
-        <div><Sparkles size={19} /><span>MERIT SCHOLARSHIP & CASH PRIZE</span></div>
+        <div><Sparkles size={19} /><span>GOLD MEDAL · ACADEMIC EXCELLENCE & MERIT SCHOLARSHIP</span></div>
+        <div><Trophy size={19} /><span>BEST PAPER AWARD · EEG MIND-WANDERING DETECTION</span></div>
         <div><GraduationCap size={19} /><span>CLASS X · 98.6%</span></div>
       </div>
     </section>
@@ -273,11 +274,12 @@ function Contact() {
         <a className="contact-email" href={EMAIL}>Let's make something matter <ArrowUpRight size={20} /></a>
       </div>
       <div className="contact-bottom">
-        <span>MEHAR ARORA · 2026</span>
+        <span>MEHAR · 2026</span>
         <div className="social-links">
           <a href={GITHUB} target="_blank" rel="noreferrer" aria-label="GitHub"><Github size={18} /></a>
           <a href={LINKEDIN} target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin size={18} /></a>
           <a href={EMAIL} aria-label="Email"><Mail size={18} /></a>
+          <a href={PHONE} aria-label="Call Me"><Phone size={18} /></a>
         </div>
         <a href="#top">BACK TO TOP ↑</a>
       </div>
