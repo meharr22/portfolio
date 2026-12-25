@@ -25,12 +25,12 @@ const projects = [
   {
     number: "02",
     category: "SPORTS ANALYTICS · DATA SCIENCE",
-    title: "Sports Performance Analytics & Team Selection Dashboard",
-    description: "A data-driven sports analytics dashboard designed to evaluate player performance, compare key metrics and support evidence-based team selection.",
-    stack: ["Python", "Pandas", "Data Analytics", "Dashboard"],
+    title: "Playlytics",
+    description: "A sports analytics platform that transforms performance data into actionable insights through interactive analysis and visualizations.",
+    stack: ["Python", "Pandas", "Data Analytics", "Visualization"],
     accent: "blue",
-    mark: "SP",
-    href: GITHUB
+    mark: "PL",
+    href: "https://github.com/meharr22/playlytics"
   },
   {
     number: "03",
@@ -70,7 +70,7 @@ const projects = [
     stack: ["Python", "PyTorch", "EfficientNet-B0", "Computer Vision"],
     accent: "mint",
     mark: "ICH",
-    href: GITHUB
+    href: "https://github.com/meharr22/ICH_Detection"
   },
   {
     number: "07",
@@ -80,7 +80,7 @@ const projects = [
     stack: ["Python", "Flask", "AWS S3", "EC2", "IAM"],
     accent: "blue",
     mark: "AWS",
-    href: GITHUB
+    href: "https://github.com/meharr22/secure-cloud-vault"
   }
 ];
 
