@@ -112,6 +112,13 @@ const experiences = [
     date: "JUNE 2025 — JULY 2025",
     detail: "Developed an EEG-based mind-wandering detection pipeline using CNN–LSTM modelling, signal preprocessing, feature extraction and spectrogram generation.",
     type: "research"
+  },
+  {
+    role: "HR Intern",
+    org: "Suvidha Foundation",
+    date: "JUNE 2024 — JULY 2024",
+    detail: "Managed recruitment operations, candidate coordination and onboarding activities for internship hiring initiatives. Collaborated with TPOs and candidates to ensure effective communication and smooth process execution.",
+    type: "industry"
   }
 ];
 
@@ -126,7 +133,7 @@ function SectionHeading({ eyebrow, title, number }: { eyebrow: string; title: st
 
 function Nav() {
   const [open, setOpen] = useState(false);
-  const links = [["About", "#about"], ["Work", "#work"], ["Experience", "#experience"], ["Skills", "#skills"], ["Contact", "#contact"]];
+  const links = [["About", "#about"], ["Work", "#work"], ["Experience", "#experience"], ["Leadership", "#leadership"], ["Achievements", "#achievements"], ["Skills", "#skills"], ["Contact", "#contact"]];
   return (
     <header className="site-nav">
       <a className="brand" href="#top" aria-label="Mehar home"><span className="brand-mark">M<span>.</span></span><span>MEHAR</span></a>
@@ -272,6 +279,37 @@ function Education() {
   );
 }
 
+function Achievements() {
+  return (
+    <section id="achievements" className="section education-section">
+      <SectionHeading number="06" eyebrow="RECOGNITION & LEARNING" title={<>Milestones & <em>certifications.</em></>} />
+      <div className="achievement-list">
+        <article className="timeline-item"><div className="timeline-marker"><Sparkles size={17} /></div><div className="timeline-content"><h3>Gold Medal for Academic Excellence & Merit Scholarship</h3><p>At TIET for maintaining a CGPA of 9.56.</p></div></article>
+        <article className="timeline-item"><div className="timeline-marker"><Trophy size={17} /></div><div className="timeline-content"><h3>Best Paper Award</h3><p>For research on EEG-Based Mind Wandering Detection.</p></div></article>
+        <article className="timeline-item"><div className="timeline-marker"><GraduationCap size={17} /></div><div className="timeline-content"><h3>Certifications</h3><p>SQL, Python, Data Analytics, AWS Cloud, IBM AI Fundamentals and Claude 101.</p></div></article>
+      </div>
+    </section>
+  );
+}
+
+function Leadership() {
+  const roles = [
+    { role: "Student Placement Representative (ENC)", org: "TIET", date: "JAN 2025 — DEC 2025", detail: "Coordinated recruitment activities, candidate engagement and communication between students, recruiters and the placement office." },
+    { role: "Executive Member, Outreach Team", org: "TEDx TIET", date: "JUN 2024 — MAY 2024", detail: "Managed speaker outreach and stakeholder communication through LinkedIn, email and professional networks for event planning initiatives." },
+    { role: "Executive Member, Sponsorship & Organising Team", org: "Thapar Venture Club", date: "AUG 2023 — JAN 2024", detail: "Supported sponsorship outreach, event coordination and stakeholder management for entrepreneurship-focused events." }
+  ];
+  return (
+    <section id="leadership" className="section experience-section">
+      <div className="experience-layout">
+        <div className="experience-aside"><SectionHeading number="07" eyebrow="BEYOND THE CLASSROOM" title={<>Taking the<br /><em>lead.</em></>} /><p className="aside-copy">Working with people, coordinating initiatives and helping build campus communities.</p></div>
+        <div className="timeline">
+          {roles.map((item) => <article className="timeline-item" key={item.org + item.role}><div className="timeline-marker"><BriefcaseBusiness size={17} /></div><div className="timeline-content"><div className="timeline-date">{item.date}</div><h3>{item.role}</h3><div className="timeline-org">{item.org}</div><p>{item.detail}</p></div></article>)}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Contact() {
   return (
     <section id="contact" className="contact-section">
@@ -306,6 +344,8 @@ export default function Index() {
       <Experience />
       <Skills />
       <Education />
+      <Achievements />
+      <Leadership />
       <Contact />
     </main>
   );
