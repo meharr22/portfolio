@@ -1,17 +1,301 @@
-import HeroSection from "@/components/portfolio/HeroSection";
-import AboutSection from "@/components/portfolio/AboutSection";
-import EducationSection from "@/components/portfolio/EducationSection";
-import SkillsSection from "@/components/portfolio/SkillsSection";
-import ProjectsSection from "@/components/portfolio/ProjectsSection";
+import { useState } from "react";
+import {
+  ArrowDownRight, ArrowRight, ArrowUpRight, Github, Linkedin, Mail,
+  Menu, X, Sparkles, Cpu, BrainCircuit, Database, Code2, FlaskConical,
+  GraduationCap, BriefcaseBusiness, Trophy, ExternalLink, Terminal,
+  Layers3, Microscope, ChevronRight, MapPin, Download
+} from "lucide-react";
+
+const GITHUB = "https://github.com/meharr22";
+const LINKEDIN = "https://www.linkedin.com/in/mehar-arora-mmmm/";
+const EMAIL = "mailto:mehararora47@gmail.com";
+
+const projects = [
+  {
+    number: "01",
+    category: "RESEARCH · MACHINE LEARNING",
+    title: "AI-Driven Breath-Based Ketosis Estimation",
+    description: "A quality-aware breath analytics research pipeline exploring sensor fusion, longitudinal uncertainty modelling and adaptive personalization for non-invasive ketosis monitoring.",
+    stack: ["Python", "Scikit-learn", "Sensor Fusion", "Conformal Prediction"],
+    accent: "mint",
+    mark: "K⁺",
+    href: GITHUB
+  },
+  {
+    number: "02",
+    category: "DEEP LEARNING · EEG",
+    title: "EEG-Based Mind Wandering Detection",
+    description: "A signal-processing and deep-learning pipeline for classifying focused attention and mind wandering from multichannel EEG signals using CNN–LSTM modelling.",
+    stack: ["Python", "TensorFlow", "EEG", "CNN–LSTM"],
+    accent: "violet",
+    mark: "EEG",
+    href: GITHUB
+  },
+  {
+    number: "03",
+    category: "SPORTS ANALYTICS · DATA",
+    title: "PitchVision",
+    description: "A cricket performance analytics platform focused on turning match and player data into useful performance insights and visual analysis.",
+    stack: ["Python", "Pandas", "Analytics", "Visualization"],
+    accent: "blue",
+    mark: "PV",
+    href: "https://github.com/meharr22/PitchVision-Cricket-Performance-Analytics-Platform"
+  },
+  {
+    number: "04",
+    category: "PREDICTIVE ANALYTICS · ML",
+    title: "ChurnLens",
+    description: "A predictive customer churn analytics project exploring customer behaviour, feature analysis and machine-learning-driven retention insights.",
+    stack: ["Python", "Scikit-learn", "Pandas", "ML"],
+    accent: "orange",
+    mark: "CL",
+    href: "https://github.com/meharr22/ChurnLens-Predictive-Customer-Churn-Analytics-"
+  },
+  {
+    number: "05",
+    category: "GENERATIVE AI · FULL STACK",
+    title: "Adaptive AI Interview Coach",
+    description: "An interview preparation platform concept combining resume parsing, semantic retrieval, skill-gap analysis and AI-assisted answer evaluation.",
+    stack: ["Python", "FastAPI", "React", "RAG", "ChromaDB"],
+    accent: "pink",
+    mark: "AI",
+    href: GITHUB
+  },
+  {
+    number: "06",
+    category: "COMPUTER VISION",
+    title: "Gesture-Controlled Virtual Whiteboard",
+    description: "A touchless drawing interface using hand tracking and gesture recognition to translate real-time camera input into on-screen interaction.",
+    stack: ["Python", "OpenCV", "MediaPipe", "NumPy"],
+    accent: "mint",
+    mark: "✳",
+    href: GITHUB
+  }
+];
+
+const skillGroups = [
+  { icon: Code2, title: "Programming", items: ["Python", "C++", "C", "JavaScript", "SQL", "Verilog"] },
+  { icon: BrainCircuit, title: "AI & Machine Learning", items: ["TensorFlow", "Keras", "Scikit-learn", "NLP", "LLMs", "RAG", "Pandas", "NumPy"] },
+  { icon: Layers3, title: "Development", items: ["React", "FastAPI", "Flask", "HTML", "CSS", "REST APIs", "MySQL"] },
+  { icon: Cpu, title: "Engineering Tools", items: ["MATLAB", "Vivado", "LTSpice", "Multisim", "Git", "AWS S3", "Postman"] }
+];
+
+const experiences = [
+  {
+    role: "Data Scientist Intern",
+    org: "Amgen",
+    date: "6-MONTH INTERNSHIP · INCOMING",
+    detail: "Selected for a Data Scientist internship with a performance-based pre-placement offer. Looking forward to applying analytics, machine learning and problem-solving to real-world healthcare and business challenges.",
+    type: "industry"
+  },
+  {
+    role: "Research Intern",
+    org: "Experiential Learning Centre, TIET",
+    date: "RESEARCH & DEVELOPMENT",
+    detail: "Worked on an AR-based scuba diving training system, developing immersive 3D environments, interactive simulations and user-interaction modules.",
+    type: "research"
+  },
+  {
+    role: "AI Intern",
+    org: "Experiential Learning Centre, TIET",
+    date: "JUNE 2025 — JULY 2025",
+    detail: "Developed an EEG-based mind-wandering detection pipeline using CNN–LSTM modelling, signal preprocessing, feature extraction and spectrogram generation.",
+    type: "research"
+  }
+];
+
+function SectionHeading({ eyebrow, title, number }: { eyebrow: string; title: string; number: string }) {
+  return (
+    <div className="section-heading">
+      <div className="section-kicker"><span>{number}</span><span className="kicker-line" />{eyebrow}</div>
+      <h2>{title}</h2>
+    </div>
+  );
+}
+
+function Nav() {
+  const [open, setOpen] = useState(false);
+  const links = [["About", "#about"], ["Work", "#work"], ["Experience", "#experience"], ["Skills", "#skills"], ["Contact", "#contact"]];
+  return (
+    <header className="site-nav">
+      <a className="brand" href="#top" aria-label="Mehar Arora home"><span className="brand-mark">M<span>.</span></span><span>MEHAR ARORA</span></a>
+      <nav className={open ? "nav-links nav-open" : "nav-links"}>
+        {links.map(([label, href]) => <a key={label} href={href} onClick={() => setOpen(false)}>{label}</a>)}
+        <a className="nav-cta" href={EMAIL}>LET'S TALK <ArrowUpRight size={14} /></a>
+      </nav>
+      <button className="menu-toggle" onClick={() => setOpen(!open)} aria-label="Toggle navigation">{open ? <X /> : <Menu />}</button>
+    </header>
+  );
+}
+
+function Hero() {
+  return (
+    <section className="hero" id="top">
+      <div className="hero-grid" />
+      <div className="hero-glow" />
+      <div className="hero-content">
+        <div className="availability"><span className="pulse-dot" /> ENGINEERING IDEAS INTO IMPACT</div>
+        <p className="hero-intro">HELLO, I'M MEHAR ARORA</p>
+        <h1>Curious mind.<br /><span>Builder's</span> mindset.</h1>
+        <p className="hero-copy">Electronics & Computer Engineering student exploring the intersection of <strong>data science, AI and intelligent systems.</strong> I turn complex problems into thoughtful, useful solutions.</p>
+        <div className="hero-actions">
+          <a className="button-primary" href="#work">EXPLORE MY WORK <ArrowUpRight size={16} /></a>
+          <a className="button-ghost" href={EMAIL}>GET IN TOUCH <ArrowUpRight size={16} /></a>
+        </div>
+        <div className="hero-meta">
+          <span><MapPin size={14} /> INDIA</span>
+          <span className="meta-divider" />
+          <span>THAPAR INSTITUTE OF ENGINEERING & TECHNOLOGY</span>
+        </div>
+      </div>
+      <div className="hero-side-note">DATA SCIENCE&nbsp; / &nbsp;AI&nbsp; / &nbsp;ENGINEERING</div>
+      <a href="#about" className="scroll-cue"><span>SCROLL TO EXPLORE</span><ArrowDownRight size={16} /></a>
+      <div className="hero-index">01 — 05</div>
+    </section>
+  );
+}
+
+function About() {
+  return (
+    <section id="about" className="section about-section">
+      <div className="about-layout">
+        <div><SectionHeading number="01" eyebrow="A LITTLE ABOUT ME" title={<>Beyond the<br /><em>obvious.</em></>} /></div>
+        <div className="about-copy">
+          <p className="about-lead">I like understanding how things work — and then figuring out how to make them work better.</p>
+          <p>I'm pursuing a B.E. in Electronics and Computer Engineering at Thapar Institute of Engineering & Technology. My interests span data science, machine learning, signal processing and the space where hardware meets software.</p>
+          <p>From working with EEG signals to building analytics platforms and exploring breath-based health monitoring, I enjoy taking ideas from a question to a working prototype.</p>
+          <div className="about-stats">
+            <div><strong>9.58</strong><span>CGPA</span></div>
+            <div><strong>2023–27</strong><span>THAPAR · ECED</span></div>
+            <div><strong>01</strong><span>BRANCH TOPPER · FIRST YEAR</span></div>
+          </div>
+          <a className="text-link" href={LINKEDIN} target="_blank" rel="noreferrer">MORE ABOUT MY JOURNEY <ArrowUpRight size={15} /></a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Work() {
+  return (
+    <section id="work" className="section work-section">
+      <SectionHeading number="02" eyebrow="SELECTED WORK" title={<>Ideas made <em>real.</em></>} />
+      <div className="work-intro"><p>A selection of projects across machine learning, research, analytics and computer vision.</p><span>2024 — 2026</span></div>
+      <div className="project-grid">
+        {projects.map((project) => (
+          <a className={`project-card accent-${project.accent}`} href={project.href} target="_blank" rel="noreferrer" key={project.number}>
+            <div className="project-top"><span>{project.number} / {project.category}</span><span className="project-arrow"><ArrowUpRight size={18} /></span></div>
+            <div className="project-art"><div className="art-orbit orbit-one" /><div className="art-orbit orbit-two" /><span>{project.mark}</span><div className="art-cross">✳</div></div>
+            <div className="project-info">
+              <h3>{project.title}</h3>
+              <p>{project.description}</p>
+              <div className="tag-list">{project.stack.map(tag => <span key={tag}>{tag}</span>)}</div>
+              <div className="project-link">VIEW PROJECT <ExternalLink size={13} /></div>
+            </div>
+          </a>
+        ))}
+      </div>
+      <div className="all-work"><a className="text-link" href={GITHUB} target="_blank" rel="noreferrer">EXPLORE ALL REPOSITORIES <ArrowUpRight size={15} /></a></div>
+    </section>
+  );
+}
+
+function Experience() {
+  return (
+    <section id="experience" className="section experience-section">
+      <div className="experience-layout">
+        <div className="experience-aside">
+          <SectionHeading number="03" eyebrow="WHERE I'VE BEEN" title={<>Learning by<br /><em>doing.</em></>} />
+          <p className="aside-copy">Every experience is a chance to ask better questions, learn something new and build with purpose.</p>
+        </div>
+        <div className="timeline">
+          {experiences.map((item, index) => (
+            <article className="timeline-item" key={item.org + item.role}>
+              <div className="timeline-marker">{index === 0 ? <BriefcaseBusiness size={17} /> : <Microscope size={17} />}</div>
+              <div className="timeline-content">
+                <div className="timeline-date">{item.date}</div>
+                <h3>{item.role}</h3>
+                <div className="timeline-org">{item.org}</div>
+                <p>{item.detail}</p>
+                {index === 0 && <span className="offer-chip"><span className="pulse-dot" /> SELECTED · PPO OFFER</span>}
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Skills() {
+  return (
+    <section id="skills" className="section skills-section">
+      <SectionHeading number="04" eyebrow="MY TOOLKIT" title={<>Tools of the <em>trade.</em></>} />
+      <p className="skills-intro">A growing toolkit for turning ideas, data and experiments into working systems.</p>
+      <div className="skills-grid">
+        {skillGroups.map(({ icon: Icon, title, items }, index) => (
+          <div className="skill-card" key={title}>
+            <div className="skill-card-head"><span>0{index + 1}</span><Icon size={20} /><h3>{title}</h3></div>
+            <div className="skill-tags">{items.map(item => <span key={item}>{item}</span>)}</div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function Education() {
+  return (
+    <section className="section education-section">
+      <div className="education-top"><SectionHeading number="05" eyebrow="THE FOUNDATION" title={<>Always a <em>student.</em></>} /><p>Strong fundamentals. A curious mind. A habit of continuous learning.</p></div>
+      <div className="education-card">
+        <div className="education-icon"><GraduationCap size={24} /></div>
+        <div className="education-main"><span>2023 — 2027</span><h3>Thapar Institute of Engineering & Technology</h3><p>B.E. · Electronics and Computer Engineering</p></div>
+        <div className="education-grade"><strong>9.58</strong><span>CGPA</span></div>
+      </div>
+      <div className="achievement-strip">
+        <div><Trophy size={19} /><span>FIRST IN BRANCH · FIRST YEAR</span></div>
+        <div><Sparkles size={19} /><span>MERIT SCHOLARSHIP & CASH PRIZE</span></div>
+        <div><GraduationCap size={19} /><span>CLASS X · 98.6%</span></div>
+      </div>
+    </section>
+  );
+}
+
+function Contact() {
+  return (
+    <section id="contact" className="contact-section">
+      <div className="contact-glow" />
+      <div className="contact-content">
+        <div className="section-kicker"><span>06</span><span className="kicker-line" />WHAT'S NEXT?</div>
+        <h2>Have a good<br /><em>problem?</em></h2>
+        <p>I'm always open to interesting ideas, meaningful collaborations and conversations about technology.</p>
+        <a className="contact-email" href={EMAIL}>Let's make something matter <ArrowUpRight size={20} /></a>
+      </div>
+      <div className="contact-bottom">
+        <span>MEHAR ARORA · 2026</span>
+        <div className="social-links">
+          <a href={GITHUB} target="_blank" rel="noreferrer" aria-label="GitHub"><Github size={18} /></a>
+          <a href={LINKEDIN} target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin size={18} /></a>
+          <a href={EMAIL} aria-label="Email"><Mail size={18} /></a>
+        </div>
+        <a href="#top">BACK TO TOP ↑</a>
+      </div>
+    </section>
+  );
+}
 
 export default function Index() {
   return (
-    <div className="min-h-screen bg-transparent text-white">
-      <HeroSection />
-      <AboutSection />
-      <EducationSection />
-      <SkillsSection />
-      <ProjectsSection />
-    </div>
+    <main className="portfolio-shell">
+      <Nav />
+      <Hero />
+      <About />
+      <Work />
+      <Experience />
+      <Skills />
+      <Education />
+      <Contact />
+    </main>
   );
 }
